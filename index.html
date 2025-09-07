@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Duty-Cycle → Ladestrom</title>
+    <link rel="stylesheet" href="index.css" />
+  </head>
+  <body>
+    <div class="app-container">
+      <div class="card">
+        <h1>Duty-Cycle → Ladestrom</h1>
+
+        <label for="dutyInput">Duty-Cycle [%]</label>
+        <input id="dutyInput" type="number" placeholder="Duty-Cycle in % eingeben" />
+
+        <button id="calcBtn">Berechnen</button>
+
+        <div id="result" class="result-box">
+          <p class="placeholder">Kein gültiger Wert für diesen Duty-Cycle</p>
+        </div>
+
+        <!-- neuer Text unten in der Karte -->
+        <div class="card-footer">
+        2025 Electrosuisse-Workshop
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const dutyInput = document.getElementById("dutyInput");
+      const calcBtn = document.getElementById("calcBtn");
+      const resultBox = document.getElementById("result");
+
+      calcBtn.addEventListener("click", () => {
+        const duty = parseFloat(dutyInput.value) || 0;
+        let strom = null;
+
+        const i1 = duty * 0.6;
+        const i2 = 2.5 * (duty - 64);
+
+        if (i1 >= 6 && i1 <= 51) {
+          strom = i1;
+        } else if (i2 > 51 && i2 <= 80) {
+          strom = i2;
+        }
+
+        if (strom !== null) {
+          resultBox.innerHTML = `<p class="success">Ladestrom: ${strom.toFixed(2)} A</p>`;
+        } else {
+          resultBox.innerHTML = `<p class="error">Kein gültiger Wert für diesen Duty-Cycle</p>`;
+        }
+      });
+    </script>
+  </body>
+</html>
